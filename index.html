@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ventura County Youth Health</title>
+<meta name="claude:search" content="A community dashboard of public data on youth health and diet in Ventura County, California. Visitors switch between food access, fitness and neighborhood views and compare ZIP codes. Colorful bar and line charts.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f6;--card:#fff;--ink:#12333a;--mute:#52696d;--line:#d5e3df;--berry:#c92a50;--avo:#4c7a1f;--sea:#0a6c8f;--plum:#6a3fa0;--lemon:#ffd43b;--c:var(--sea);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d2126;--card:#143038;--ink:#eaf4f1;--mute:#a9c0c0;--line:#2a4a52;--berry:#ff7b98;--avo:#a6d568;--sea:#5cc8ec;--plum:#c3a0f5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d2126;--card:#143038;--ink:#eaf4f1;--mute:#a9c0c0;--line:#2a4a52;--berry:#ff7b98;--avo:#a6d568;--sea:#5cc8ec;--plum:#c3a0f5;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Figtree,system-ui,sans-serif}
+main,header,nav,footer{max-width:920px;margin:auto;padding:0 18px}
+h1,h2,h3,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);font-weight:800;margin:36px 0 10px;max-width:15ch}
+h2{font-size:1.8rem;margin:28px 0 6px;color:var(--c)}h3{margin:0 0 8px;font-size:1.15rem}
+p{max-width:65ch;margin:.4em 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a{padding:9px 16px;border-radius:99px;border:2px solid var(--t);color:var(--ink);text-decoration:none;font-weight:600}
+nav a[aria-current]{background:var(--t);color:var(--bg)}
+a{color:var(--sea)}:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.tile{border:0;border-top:8px solid var(--c);text-decoration:none;color:var(--ink);display:block}
+.big{font-size:3rem;font-weight:800;color:var(--c)}
+.row{margin:10px 0;font-size:.92rem}.row div:first-child{display:flex;justify-content:space-between;gap:8px}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);transition:width .5s}
+.row.ref i{background:var(--mute)}
+small,.src{color:var(--mute);font-size:.82rem}
+button,select{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--c);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+svg{width:100%;height:auto}footer{margin-top:40px;padding-bottom:30px;border-top:1px solid var(--line)}
+section[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>How are Ventura County’s kids eating and growing?</h1>
+<p>Public data on food, fitness and neighborhoods, for families, students, schools and community groups. Pick a topic to explore.</p></header>
+<nav aria-label="Topics">
+<a href="#overview" style="--t:var(--sea)">Overview</a><a href="#food" style="--t:var(--berry)">Food and diet</a><a href="#fitness" style="--t:var(--avo)">Weight and fitness</a><a href="#places" style="--t:var(--plum)">Neighborhoods</a><a href="#help" style="--t:var(--sea)">Get involved</a></nav>
+<main>
+<section id="v-overview"><h2>At a glance</h2>
+<div class="grid">
+<a class="card tile" href="#fitness" style="--c:var(--avo)"><div class="big">2 in 5</div>5th graders were overweight or obese (40.8%, 2019). California: 41.3%.</a>
+<a class="card tile" href="#food" style="--c:var(--berry)"><div class="big">13.6%</div>of children lived in food-insecure households (2022). California: 16.9%.</a>
+<a class="card tile" href="#fitness" style="--c:var(--sea)"><div class="big">1 in 5</div>5th graders met all state fitness standards (21.1%, 2019). California: 23.1%.</a>
+<a class="card tile" href="#places" style="--c:var(--plum)"><div class="big">25.8%</div>of children in ZIP 93060 (Santa Paula) lived in poverty. County: 12.3% (2019–2023).</a>
+</div>
+<p>The county often does a little better than the state, but those averages hide large gaps between neighborhoods.</p></section>
+
+<section id="v-food" style="--c:var(--berry)"><h2>Food and diet</h2>
+<div class="grid"><div class="card"><h3>Compare with the state and nation</h3><p id="btns"></p><div id="cmp" aria-live="polite"></div></div>
+<div class="card"><h3>Food insecurity is rising (all ages)</h3><div id="trend"></div><small><b style="color:var(--berry)">Solid: Ventura County</b>, dashed: California, dotted: U.S. Source: Feeding America, in the 2025 county health assessment.</small></div>
+<div class="card"><h3>Who is affected</h3><div id="eth"></div><small>Food insecurity rate by ethnicity, all ages. Source: 2025 county health assessment.</small></div>
+<div class="card"><h3>What residents worry about</h3><div id="survey"></div><small>Share naming each as a top risky behavior in the community. 2025 survey; respondents were mostly adults, so this is not a measure of youth behavior.</small></div></div></section>
+
+<section id="v-fitness" style="--c:var(--avo)"><h2>Weight and fitness</h2>
+<div class="grid"><div class="card"><h3>5th graders overweight or obese</h3><div id="ow"></div><small>2019 FitnessGram, via Kidsdata.</small></div>
+<div class="card"><h3>5th graders meeting all fitness standards</h3><div id="fit"></div><small>2019 FitnessGram, via Kidsdata.</small></div>
+<div class="card"><h3>Statewide gap by ethnicity</h3><div id="race"></div><small>California 5th graders overweight or obese, 2019. These are state figures, not county figures.</small></div></div>
+<p>These are the latest comparable figures used here, and they were collected before the pandemic. Treat them as a baseline, not a picture of today. Body composition is a population screening measure, not a judgment about any one child.</p></section>
+
+<section id="v-places" style="--c:var(--plum)"><h2>Neighborhoods</h2>
+<p><label for="zip">Choose a ZIP code </label><select id="zip"></select></p>
+<div class="card" id="place" aria-live="polite"></div>
+<p class="src">Source: Ventura County Community Health Needs Assessment 2025. Only values published in the report are shown. The equity index runs from 0 to 100, and higher means more socioeconomic need.</p></section>
+
+<section id="v-help" style="--c:var(--sea)"><h2>Get involved</h2>
+<div class="grid"><div class="card"><h3>Find food and benefits</h3><p>Call 2-1-1 for local services. <a href="https://foodshare.com" target="_blank" rel="noopener">Food Share of Ventura County</a> lists pantries. Apply for CalFresh at <a href="https://benefitscal.com" target="_blank" rel="noopener">BenefitsCal</a>.</p></div>
+<div class="card"><h3>At school</h3><p>Ask your school about free breakfast and lunch, water stations, and after-school activity programs.</p></div>
+<div class="card"><h3>Speak up</h3><p>Share this page with your school board, parent group or city council, and ask what they track for your neighborhood.</p></div></div></section>
+</main>
+<footer><h3>Sources</h3><p class="src"><a href="https://www.mycmh.org/documents/community%20benefit/CMH_56519_Ventura-CHNA_ss_REL.pdf" target="_blank" rel="noopener">Community Health Needs Assessment 2025</a>, <a href="https://www.healthmattersinvc.org/indicators/index/view?indicatorId=2108&localeId=293" target="_blank" rel="noopener">Health Matters in Ventura County</a>, <a href="https://www.kidsdata.org/export/pdf?loc=1635" target="_blank" rel="noopener">Kidsdata county figures</a>, <a href="https://www.kidsdata.org/export/pdf?cat=61" target="_blank" rel="noopener">Kidsdata weight report</a>. Compiled December 2026. This is an independent community summary, not an official county site.</p></footer>
+<script>
+const $=i=>document.getElementById(i);
+const bars=(el,rows,max)=>$(el).innerHTML=rows.map(([n,v],i)=>`<div class="row ${i&&/California|U\.S\./.test(n)?'ref':''}"><div><span>${n}</span><b>${v}%</b></div><div class="bar"><i style="width:${v/(max||100)*100}%"></i></div></div>`).join('');
+const M=[['Child food insecurity',[13.6,16.9,18.5],'2022. Lower is better. Health Matters in Ventura County.'],['Child poverty',[12.3,15.1,16.3],'2019–2023. Lower is better. American Community Survey.'],['Fruit eating',[63.1,64.3],'Child and teen fruit consumption measure, 2014–2015 (older data). Higher is better. Health Matters.'],['School meals',[52.6,58.8],'Students eligible for free or reduced-price meals, 2021. A sign of family income. Kidsdata.']];
+function show(k){bars('cmp',M[k][1].map((v,i)=>[['Ventura County','California','U.S.'][i],v]));$('cmp').innerHTML+=`<small>${M[k][2]}</small>`;[...$('btns').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k))}
+M.forEach((m,i)=>{const b=document.createElement('button');b.textContent=m[0];b.style.margin='0 6px 6px 0';b.onclick=()=>show(i);$('btns').append(b)});show(0);
+const x=i=>30+i*90,y=v=>160-(v-6)*18;
+$('trend').innerHTML='<svg viewBox="0 0 340 185" role="img" aria-label="Ventura County food insecurity rose from 7.8% in 2019 to 10.5% in 2022">'+[[[7.8,8.5,8,10.5],'var(--berry)',''],[[10.2,9.1,10.5,12.6],'var(--mute)','8 5'],[[10.9,11.8,10.4,13.5],'var(--mute)','2 4']].map(([d,c,s],k)=>`<polyline fill="none" stroke="${c}" stroke-width="${k?2:4}" stroke-dasharray="${s}" points="${d.map((v,i)=>x(i)+','+y(v))}"/>`+(k?'':d.map((v,i)=>`<text x="${x(i)}" y="${y(v)+19}" text-anchor="middle" font-size="12" fill="currentColor">${v}%</text>`).join(''))).join('')+[2019,2020,2021,2022].map((t,i)=>`<text x="${x(i)}" y="180" text-anchor="middle" font-size="12" fill="currentColor">${t}</text>`).join('')+'</svg>';
+bars('eth',[['Hispanic/Latino',17],['White',7]],25);
+bars('survey',[['Being overweight or obese',73.4],['Poor eating habits',57.4],['Lack of exercise',50.9]]);
+bars('ow',[['Ventura County',40.8],['California',41.3]],60);
+bars('fit',[['Ventura County',21.1],['California',23.1]],60);
+bars('race',[['Hispanic/Latino',49.7]],60);$('race').innerHTML+='<p>Asian and white students: under 30% each.</p>';
+const Z={'93060 Santa Paula':{p:25.8,h:33,e:91.6,f:1},'93033 Oxnard':{p:20.4,h:42.7,e:92.5,f:1,l:79},'93040 Piru':{h:33.7,e:96.2,f:1},'93030 Oxnard':{h:30.2,f:1,l:79.2},'93023 Ojai':{p:20.7},'93036 Oxnard':{f:1,l:79.5},'93041 Port Hueneme':{f:1},'93015 Fillmore':{f:1},'91361 Thousand Oaks / Westlake':{l:88.6}};
+for(const z in Z)$('zip').add(new Option(z));
+$('zip').onchange=()=>{const z=$('zip').value,d=Z[z];const r=(n,v,t,m)=>v==null?'':`<div class="row"><div><span>${n}</span><b>${t}</b></div><div class="bar"><i style="width:${v/m*100}%"></i></div></div>`;
+$('place').innerHTML=`<h3>${z}</h3>`+r('Children in poverty (county 12.3%)',d.p,d.p+'%',50)+r('Adults 25+ without a high school diploma',d.h,d.h+'%',50)+r('Health equity index',d.e,d.e,100)+r('Life expectancy in years (county 81.1)',d.l,d.l,100)+(d.f?'<p><b>Flagged among the county’s highest food insecurity index areas.</b></p>':'')};
+$('zip').onchange();
+function route(){const v=['overview','food','fitness','places','help'],h=v.includes(location.hash.slice(1))?location.hash.slice(1):'overview';v.forEach(n=>$('v-'+n).hidden=n!==h);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
